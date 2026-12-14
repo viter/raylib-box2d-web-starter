@@ -13,8 +13,9 @@ LDFLAGS    := -sUSE_GLFW=3 --shell-file src/shell.html $(if $(wildcard resources
 all: $(OUT)
 
 $(OUT): $(DEPS) $(LIB) $(BOX2D_LIB)
-	@mkdir -p build
-	emcc $(SRC) -o $@ $(CFLAGS) "$(LIB)" "$(BOX2D_LIB)" $(LDFLAGS)
+	@mkdir -p build .staging
+	emcc $(SRC) -o .staging/index.html $(CFLAGS) "$(LIB)" "$(BOX2D_LIB)" $(LDFLAGS)
+	@cp .staging/index.* build/
 
 # Built once, the first time it's needed
 $(BOX2D_LIB):
@@ -34,4 +35,4 @@ watch:
 	@find src resources -type f 2>/dev/null | entr -n $(MAKE) --no-print-directory
 
 clean:
-	rm -rf build
+	rm -rf build .staging

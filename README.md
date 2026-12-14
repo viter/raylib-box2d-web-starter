@@ -41,11 +41,11 @@ You don't need to build it yourself. The first `make` compiles it into `$BOX2D_D
 
 ## Usage
 
-| Command      | What it does                                    |
-| ------------ | ----------------------------------------------- |
-| `make`       | Build into `build/`                             |
-| `make dev`   | Build, serve on http://localhost:8000 and watch |
-| `make clean` | Delete `build/` (keeps the Box2D library)       |
+| Command      | What it does                                              |
+| ------------ | --------------------------------------------------------- |
+| `make`       | Build into `build/`                                       |
+| `make dev`   | Build, serve on http://localhost:8000 and watch           |
+| `make clean` | Delete `build/` and `.staging/` (keeps the Box2D library) |
 
 Press `Ctrl+C` to stop `make dev`. Restart it after adding new files so they get watched.
 
@@ -67,6 +67,7 @@ cp -r ~/raylib-box2d-web-starter/{Makefile,README.md,src,resources,.gitignore} ~
 ```
 .
 ├── Makefile
+├── .staging/    temporary build output (do not edit)
 ├── src/         C sources and headers
 ├── resources/   assets, bundled into the build
 └── build/       generated output (do not edit)
