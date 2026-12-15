@@ -37,7 +37,17 @@ static void InitPhysics(void) {
   b2CreatePolygonShape(box, &shapeDef, &boxShape);
 }
 
+static void ResetGame(void) {
+  if (b2World_IsValid(world)) {
+    b2DestroyWorld(world); // frees the world and every body and shape in it
+  }
+  InitPhysics(); // creates a fresh world and new bodies
+}
+
 static void UpdateDrawFrame(void) {
+  if (IsKeyPressed(KEY_R))
+    ResetGame();
+
   // Fixed 1/60 s physics steps, whatever the display's refresh rate
   static float accumulator = 0.0f;
   const float step = 1.0f / 60.0f;
@@ -57,7 +67,7 @@ static void UpdateDrawFrame(void) {
 
 int main(void) {
   InitWindow(800, 450, "raylib + Box2D");
-  InitPhysics();
+  ResetGame(); // the world is still empty here, so it only calls InitPhysics
 
   // 0 = let the browser set the frame rate; this call does not return
   emscripten_set_main_loop(UpdateDrawFrame, 0, 1);
